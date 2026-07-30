@@ -1,0 +1,106 @@
+{
+  "theme": {
+    "primary": "dark",
+    "toggle": true,
+    "rationale": "Satellite imagery and map-heavy interfaces perform best in dark mode to provide high contrast against aerial photos. A light mode toggle is included for daytime field operations if needed."
+  },
+  "typography": {
+    "headings": {
+      "fontFamily": "Outfit",
+      "weights": ["400", "600", "700"],
+      "usage": "Use tight tracking (tracking-tight) for large dashboard numbers and headers."
+    },
+    "body": {
+      "fontFamily": "IBM Plex Sans",
+      "weights": ["400", "500"],
+      "usage": "Used for data tables, map labels, and standard body text. Provides a technical, structured feel suitable for civic analytics."
+    }
+  },
+  "colors": {
+    "archetype": "Swiss & High-Contrast mixed with Performance Pro",
+    "palette": {
+      "background": "#0A0A0A",
+      "surface": "#121212",
+      "surface_border": "#27272A",
+      "primary": "#007AFF",
+      "primary_hover": "#3B82F6",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#A1A1AA",
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "danger": "#EF4444"
+    },
+    "usage": "Most of the UI should be structural monochrome (blacks and dark grays) with sharp 1px borders. Color is reserved ONLY for data statuses (Green=Verified, Yellow=Pending, Red=Unassessed) and the primary Demo Mode action (Volt Blue)."
+  },
+  "layouts": {
+    "grid_strategy": "High Density Grid (Mode B)",
+    "structure": "Sidebar navigation (w-64 on desktop) + main content area. Dashboard uses grid-cols-1 md:grid-cols-2 lg:grid-cols-4 for KPI cards. Map should take up significant space (e.g., col-span-3 or full row).",
+    "spacing": "Tight gaps (gap-4, gap-6) for data density. Generous padding inside cards (p-6) to avoid text collision.",
+    "alignment": "Left-align all tabular data and metrics for easy scanning."
+  },
+  "components": {
+    "cards": "Flat background (bg-[#121212]), 1px subtle border (border-white/10), no shadow. Hover states should slightly lighten the border.",
+    "buttons": "Sharp corners or subtle rounded (rounded-md), not pill-shaped for a more authoritative government feel. The 'Demo Mode' button should pulse or use a gradient border to attract judges' attention.",
+    "tables": "Shadcn UI tables with dense padding (py-2), clear row hover states, and sticky headers.",
+    "map": "Leaflet map taking up at least 50vh. Use custom SVG markers for Red (Unassessed), Yellow (Pending), Green (Verified).",
+    "comparison_view": "For Property Detection, use a before/after image slider comparing historical and recent satellite imagery."
+  },
+  "visual_enhancers": {
+    "borders": "Expose the skeleton. Use 'Grid Borders' look where appropriate for a technical dashboard.",
+    "glassmorphism": "Use sparingly, only for floating map controls or sticky table headers (backdrop-blur-md bg-black/60).",
+    "textures": "Subtle noise overlay on the sidebar background to prevent it from feeling too flat."
+  },
+  "motion": {
+    "transitions": "Fast, purposeful micro-interactions (150ms-200ms ease-out). No bouncy animations.",
+    "hover_states": "Interactive elements must have clear hover states (bg-white/5 or border-white/30).",
+    "demo_mode": "When the Demo Mode button is clicked, sequentially stagger the entrance of the 12 detected buildings on the map and animate the KPI counters counting up."
+  },
+  "accessibility": {
+    "contrast": "Ensure text meets APCA/WCAG AA standards against backgrounds. Map markers must have high contrast and optional text labels or tooltips.",
+    "testing": "All interactive elements MUST include a data-testid attribute (e.g., data-testid='demo-mode-button', data-testid='map-marker-unassessed').",
+    "focus": "Clear focus rings (focus:ring-2 focus:ring-primary) on all form inputs and buttons."
+  },
+  "media": {
+    "icons_library": "@phosphor-icons/react",
+    "map_library": "react-leaflet, leaflet",
+    "chart_library": "recharts (via Shadcn charts)",
+    "image_urls": {
+      "satellite_old": {
+        "url": "https://images.unsplash.com/photo-1567821574299-c1010c3d04a2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwyfHxzYXRlbGxpdGUlMjBpbWFnZXJ5JTIwYnVpbGRpbmclMjB2aWV3fGVufDB8fHx8MTc4NTM5MjUwNHww&ixlib=rb-4.1.0&q=85",
+        "description": "Historical aerial view of cityscape, used for before/after comparison."
+      },
+      "satellite_new": {
+        "url": "https://images.unsplash.com/photo-1780592547343-73dfb96c2d4c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwxfHxzYXRlbGxpdGUlMjBpbWFnZXJ5JTIwYnVpbGRpbmclMjB2aWV3fGVufDB8fHx8MTc4NTM5MjUwNHww&ixlib=rb-4.1.0&q=85",
+        "description": "Recent satellite imagery showing new structures, used for before/after comparison."
+      },
+      "government_emblem": {
+        "url": "https://images.unsplash.com/photo-1760795300962-6f1fc1e02c75?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBnb3Zlcm5tZW50JTIwZW1ibGVtJTIwbG9nbyUyMHdoaXRlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3ODUzOTI1MDR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Indian government emblem placeholder for the GVMC dashboard sidebar."
+      },
+      "officer_avatar": {
+        "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc4NTM5MjUxN3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Avatar for the logged-in Revenue Officer."
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "Implement a sidebar navigation layout with active state styling.",
+    "Create the Dashboard view with 4 top KPI cards (Total Properties, Detected Changes, High Priority Alerts, Estimated Revenue).",
+    "Integrate 'react-leaflet' for the Interactive Map. Create a custom component for markers that supports red, yellow, and green colors.",
+    "Implement the 'Demo Mode' button prominently in the header. When clicked, it should simulate the detection engine by adding mock alerts, placing 12 new markers on the map, and updating the KPI metrics.",
+    "For Property Detection page, build a split-pane or side-by-side view comparing 'satellite_old' and 'satellite_new' images.",
+    "Ensure dark mode is the default styling (using standard Tailwind dark classes or a dark theme strategy).",
+    "Use standard Shadcn components for Data Tables (Ward Overview, Alerts, Reports).",
+    "Use Sonner for toast notifications (e.g., when Demo Mode is activated or an alert is verified).",
+    "Since the project uses .js files, ensure all React components are written in .js/.jsx syntax, without TypeScript typings."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Make this dashboard feel like a high-end, authoritative piece of GovTech.",
+    "DO NOT apply universal transition (e.g., transition: all). Add transitions only for specific interactive elements.",
+    "DO NOT center align the app container. Dashboards must be left-aligned for proper data scanning.",
+    "Use Phosphor icons. Do NOT use emojis for icons.",
+    "Prioritize reusing Shadcn components from src/components/ui.",
+    "Ensure all interactive elements have a data-testid attribute.",
+    "DO NOT use a fully transparent background for dropdown menus or modals."
+  ]
+}
